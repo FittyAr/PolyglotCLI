@@ -48,7 +48,7 @@ La app envía documentos al proveedor de IA que configure el usuario, así que *
 ## 5. Propiedades y clasificación por edades
 
 - **Categoría:** Productividad (subcategoría opcional: *Herramientas de traducción / Utilidades*).
-- **Privacidad (Properties):** marcar que la app **accede a información personal / envía datos a servicios en línea** (los documentos que el usuario envía al proveedor de IA que configura) y enlazar la política.
+- **Privacidad (Properties):** marcar que la app **accede a información personal / envía datos a servicios en línea** (los documentos que el usuario envía al proveedor de IA que configura y, solo si el usuario lo acepta, el diagnóstico anónimo a `atalaya.fitty.ar`; ver PRIVACY.md §4.1) y enlazar la política.
 - **Cuestionario IARC (Age ratings):**
   - Sin violencia, sexo, lenguaje soez, drogas, apuestas.
   - **Contenido generado por usuarios / comunicación sin moderar:** la app muestra texto generado por un modelo de IA a partir de los documentos del usuario. Responder según el cuestionario actual (suele preguntar si hay interacción entre usuarios: **no**; si comparte ubicación: **no**; si permite compras digitales: **no**). Clasificación esperada: PEGI 3 / ESRB Everyone, posiblemente con la nota "Users Interact" = no.

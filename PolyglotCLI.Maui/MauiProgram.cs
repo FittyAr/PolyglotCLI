@@ -2,7 +2,9 @@ using Microsoft.Extensions.Logging;
 using Radzen;
 using PolyglotCLI;
 using PolyglotCLI.Maui.Services;
+using PolyglotCLI.Telemetry;
 using PolyglotCLI.web;
+using PolyglotCLI.web.Components;
 using PolyglotCLI.web.Localization;
 using PolyglotCLI.web.Services.JobDetails;
 using BlazorPanzoom;
@@ -33,6 +35,12 @@ namespace PolyglotCLI.Maui
 			// Idioma de la interfaz (config o, si está vacío, el de Windows).
 			Loc.ApplyLanguage(config.UiLanguage);
 			builder.Services.AddSingleton(Loc.Instance);
+
+			// Telemetría anónima opcional (apagada salvo que el usuario la
+			// active). Los manejadores globales de excepciones ya están en
+			// Platforms/Windows/App.xaml.cs y pasan por AppLogger.
+			AppTelemetry.Initialize(config, new TelemetryAppInfo("desktop", AppVersionInfo.Current, Loc.CurrentLanguage));
+			builder.Logging.AddProvider(new TelemetryLoggerProvider());
 
 			builder.Services.AddMauiBlazorWebView();
 			builder.Services.AddRadzenComponents();

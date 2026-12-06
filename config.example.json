@@ -71,5 +71,8 @@
   "LastUpdateCheckUtc": null,
   "DismissedUpdateVersion": null,
   "DismissedMigrationNotice": false,
-  "DismissedDpapiNotice": false
+  "DismissedDpapiNotice": false,
+
+  "TelemetryEnabled": false,
+  "TelemetryConsentAsked": false
 }

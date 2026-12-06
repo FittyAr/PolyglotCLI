@@ -28,4 +28,18 @@
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.0" />
   </ItemGroup>
 
+  <!--
+    Telemetría opcional (Atalaya, ver Telemetry/AppTelemetry.cs). La URL
+    tiene un valor por defecto; la clave de ingesta NO se versiona:
+    release.yml la pasa con -p:AtalayaIngestKey=... desde el secreto
+    ATALAYA_INGEST_KEY. Sin clave, la app no ofrece ni envía telemetría.
+  -->
+  <PropertyGroup>
+    <AtalayaEndpoint Condition="'$(AtalayaEndpoint)' == ''">https://atalaya.fitty.ar</AtalayaEndpoint>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="PolyglotCLI.TelemetryEndpoint" Value="$(AtalayaEndpoint)" />
+    <AssemblyMetadata Include="PolyglotCLI.TelemetryKey" Value="$(AtalayaIngestKey)" Condition="'$(AtalayaIngestKey)' != ''" />
+  </ItemGroup>
+
 </Project>

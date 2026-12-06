@@ -24,7 +24,7 @@ Pensado para libros, manuales y documentos largos, PolyglotCLI procesa página p
 ¿Documentos escaneados? Active el modo imagen: cada página se renderiza y un modelo con visión hace el OCR antes de traducir, conservando títulos, listas y párrafos.
 
 PRIVACIDAD PRIMERO
-Con un modelo local, sus documentos nunca salen de su equipo. No hay cuentas, ni telemetría, ni servidores propios: los documentos solo se envían al proveedor de IA que usted configure, y las claves de API se guardan cifradas en su equipo.
+Con un modelo local, sus documentos nunca salen de su equipo. No hay cuentas, y el diagnóstico anónimo solo se envía si usted lo acepta: los documentos solo se envían al proveedor de IA que usted configure, y las claves de API se guardan cifradas en su equipo.
 
 CONTROL TOTAL DEL RESULTADO
 • Verificador de páginas: compare la página original con el OCR y la traducción lado a lado, y corrija lo que haga falta.
@@ -63,7 +63,7 @@ Revisión opcional de la traducción con un segundo paso de IA
 Editor de prompts para OCR, traducción y revisión
 Exporta a Markdown, DOCX, PDF y ODT
 Historial de trabajos y paquetes exportables para cambiar de equipo
-Claves de API cifradas en el equipo; sin cuentas ni telemetría
+Claves de API cifradas en el equipo; sin cuentas; diagnóstico solo con su consentimiento
 ```
 
 **Requisitos adicionales del sistema**
@@ -121,7 +121,7 @@ Built for books, manuals and long documents, PolyglotCLI works page by page and 
 Scanned documents? Switch to image mode: each page is rendered and a vision model performs OCR before translating, keeping headings, lists and paragraphs.
 
 PRIVACY FIRST
-With a local model, your documents never leave your PC. No accounts, no telemetry, no servers of our own: documents are only sent to the AI provider you configure, and API keys are stored encrypted on your device.
+With a local model, your documents never leave your PC. No accounts, and anonymous diagnostics only if you opt in: documents are only sent to the AI provider you configure, and API keys are stored encrypted on your device.
 
 FULL CONTROL OVER THE RESULT
 • Page verifier: compare the original page with the OCR and the translation side by side, and fix anything you need.
@@ -160,7 +160,7 @@ Optional second AI pass to review the translation
 Prompt editor for OCR, translation and review
 Exports to Markdown, DOCX, PDF and ODT
 Job history and exportable packages to move between PCs
-API keys encrypted on your device; no accounts or telemetry
+API keys encrypted on your device; no accounts; diagnostics only with your consent
 ```
 
 **Additional system requirements**

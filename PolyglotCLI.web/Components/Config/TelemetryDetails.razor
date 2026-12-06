@@ -1,0 +1,25 @@
+@*
+    Lista de lo que envía (y lo que nunca envía) la telemetría opcional.
+    La usan el aviso de primer uso y la pestaña Avanzado, para que el
+    usuario vea exactamente lo mismo en los dos lugares. Debe coincidir con
+    PolyglotCLI.core/Telemetry y docs/PRIVACY.md.
+*@
+
+<div class="telemetry-details" style="font-size: 0.85rem;">
+    <div><strong>@L["Telemetry.SentTitle"]</strong></div>
+    <ul class="rz-my-1">
+        <li>@L["Telemetry.SentEnvironment"]</li>
+        <li>@L["Telemetry.SentErrors"]</li>
+        <li>@L["Telemetry.SentJobs"]</li>
+    </ul>
+    <div><strong>@L["Telemetry.NeverSentTitle"]</strong></div>
+    <ul class="rz-my-1">
+        <li>@L["Telemetry.NeverSentContent"]</li>
+        <li>@L["Telemetry.NeverSentIdentity"]</li>
+    </ul>
+    <div style="opacity: 0.8;">
+        @L["Telemetry.AuditHint"]
+        <a href="https://github.com/FittyAr/PolyglotCLI/blob/master/docs/PRIVACY.md" target="_blank" rel="noopener"
+           style="color: var(--rz-primary); text-decoration: none;">@L["About.PrivacyPolicy"]</a>
+    </div>
+</div>

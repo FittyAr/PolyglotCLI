@@ -24,6 +24,13 @@
 
     <RadzenBody>
         <div class="p-4">
+            @* Pregunta de primer uso por la telemetría opcional. No se muestra
+                en Configuración: guardar la respuesta persistiría también los
+                cambios sin guardar del formulario. *@
+            @if (!IsActive("/config"))
+            {
+                <TelemetryConsentBanner />
+            }
             @Body
         </div>
     </RadzenBody>

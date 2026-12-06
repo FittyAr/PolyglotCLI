@@ -258,6 +258,21 @@ namespace PolyglotCLI
         public bool StrictValidation { get; set; } = false;
 
         /// <summary>
+        /// Telemetría anónima (informes de errores y estadísticas de uso
+        /// hacia Atalaya). <b>Apagada por defecto</b>: solo se envía algo si
+        /// el usuario la activa. Ver PolyglotCLI.Telemetry.AppTelemetry y
+        /// docs/PRIVACY.md para la lista exacta de datos.
+        /// </summary>
+        public bool TelemetryEnabled { get; set; } = false;
+
+        /// <summary>
+        /// Si ya se le preguntó al usuario por la telemetría (aviso de primer
+        /// uso). Persistido para no volver a preguntar; la opción queda
+        /// siempre disponible en Configuración → Avanzado.
+        /// </summary>
+        public bool TelemetryConsentAsked { get; set; } = false;
+
+        /// <summary>
         /// True si el caller quiere usar el config del project tree
         /// (currentDir/baseDir) en lugar del canónico en %AppData%.
         /// Útil para desarrollo. Se activa con la env var
@@ -840,6 +855,10 @@ namespace PolyglotCLI
                         File.Move(tmpPath, configPath);
                     }
                     tmpPath = null;
+
+                    // La telemetría sigue el valor GUARDADO de
+                    // TelemetryEnabled, no el interruptor sin guardar.
+                    Telemetry.AppTelemetry.OnConfigSaved(this);
                 }
                 catch (Exception ex)
                 {

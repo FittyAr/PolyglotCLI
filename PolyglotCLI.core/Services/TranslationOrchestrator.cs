@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Diagnostics;
+using PolyglotCLI.Telemetry;
 
 namespace PolyglotCLI
 {
@@ -81,12 +82,17 @@ namespace PolyglotCLI
                     JobManifestService.UpdatePageOcr(currentManifest, manifestPath, filePath, pageNum, success, error)
             };
 
+            var jobStopwatch = Stopwatch.StartNew();
+            string telemetryOutcome = JobTelemetry.Outcome.Error;
             try
             {
-                return await RunPipelineAsync(options, runConfig, jobDir, timestamp, currentManifest, manifestPath, extractionContext, cancellationToken);
+                int exitCode = await RunPipelineAsync(options, runConfig, jobDir, timestamp, currentManifest, manifestPath, extractionContext, cancellationToken);
+                telemetryOutcome = exitCode == 0 ? JobTelemetry.Outcome.Completed : JobTelemetry.Outcome.CompletedWithErrors;
+                return exitCode;
             }
             catch (OperationCanceledException)
             {
+                telemetryOutcome = JobTelemetry.Outcome.Cancelled;
                 // El usuario canceló el trabajo: NO es un error del
                 // pipeline, no debemos marcar el manifest como "Failed".
                 // Estado "Cancelled" para que la UI pueda distinguir, y
@@ -109,6 +115,12 @@ namespace PolyglotCLI
                 currentManifest.Save(manifestPath);
                 AppLogger.ErrorConsole("Pipeline Execution Failed with Exception", pipelineEx);
                 return 1;
+            }
+            finally
+            {
+                // Resumen anónimo del trabajo (solo si el usuario activó la
+                // telemetría): contadores, duración y tipos, sin nombres.
+                JobTelemetry.Track(options, runConfig, currentManifest, telemetryOutcome, jobStopwatch.Elapsed);
             }
         }
 

@@ -78,18 +78,22 @@ jobs:
         shell: pwsh
         env:
           VERSION: ${{ steps.ver.outputs.version }}
+          # Clave de ingesta de Atalaya (telemetria opcional). Vacia = build sin telemetria.
+          ATALAYA_INGEST_KEY: ${{ secrets.ATALAYA_INGEST_KEY }}
         run: |
           dotnet publish PolyglotCLI.web/PolyglotCLI.web.csproj -c Release -r win-x64 --self-contained false `
-              -p:Version=$env:VERSION -o artifacts\publish_out
+              "-p:AtalayaIngestKey=$env:ATALAYA_INGEST_KEY" -p:Version=$env:VERSION -o artifacts\publish_out
           if ($LASTEXITCODE -ne 0) { throw "dotnet publish (web) fallo con codigo $LASTEXITCODE" }
 
       - name: Publish Desktop (MAUI, framework-dependent, para Inno Setup)
         shell: pwsh
         env:
           VERSION: ${{ steps.ver.outputs.version }}
+          # Clave de ingesta de Atalaya (telemetria opcional). Vacia = build sin telemetria.
+          ATALAYA_INGEST_KEY: ${{ secrets.ATALAYA_INGEST_KEY }}
         run: |
           dotnet publish PolyglotCLI.Maui/PolyglotCLI.Maui.csproj -c Release -f net11.0-windows10.0.19041.0 `
-              -p:Version=$env:VERSION -o artifacts\publish_maui
+              "-p:AtalayaIngestKey=$env:ATALAYA_INGEST_KEY" -p:Version=$env:VERSION -o artifacts\publish_maui
           if ($LASTEXITCODE -ne 0) { throw "dotnet publish (MAUI) fallo con codigo $LASTEXITCODE" }
 
       # El MSIX de Microsoft Store debe ser autocontenido: no podemos asumir que
@@ -101,6 +105,8 @@ jobs:
         shell: pwsh
         env:
           VERSION: ${{ steps.ver.outputs.version }}
+          # Clave de ingesta de Atalaya (telemetria opcional). Vacia = build sin telemetria.
+          ATALAYA_INGEST_KEY: ${{ secrets.ATALAYA_INGEST_KEY }}
           MS_STORE_IDENTITY_NAME: ${{ secrets.MS_STORE_IDENTITY_NAME }}
         run: |
           # El publish anterior (Inno Setup) usa la misma carpeta obj (MAUI fija
@@ -111,7 +117,7 @@ jobs:
           dotnet publish PolyglotCLI.Maui/PolyglotCLI.Maui.csproj -c Release -f net11.0-windows10.0.19041.0 `
               -r win-x64 --self-contained true -p:WindowsAppSDKSelfContained=true `
               -p:PolyglotMsix=true -p:ProjectPriFileName=resources.pri "-p:ProjectPriIndexName=$env:MS_STORE_IDENTITY_NAME" `
-              -p:Version=$env:VERSION -o artifacts\publish_maui_msix
+              "-p:AtalayaIngestKey=$env:ATALAYA_INGEST_KEY" -p:Version=$env:VERSION -o artifacts\publish_maui_msix
           if ($LASTEXITCODE -ne 0) { throw "dotnet publish (MAUI MSIX) fallo con codigo $LASTEXITCODE" }
 
       - name: Copy prompts into publish outputs

@@ -581,6 +581,7 @@ public partial class Home : ComponentBase, IDisposable
             else
             {
                 AppLogger.Fatal($"Error crítico: {ex.Message}");
+                PolyglotCLI.Telemetry.AppTelemetry.TrackException(ex, "home.run");
             }
         }
         finally

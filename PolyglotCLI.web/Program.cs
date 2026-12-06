@@ -5,6 +5,7 @@ using PolyglotCLI.web.Services.JobDetails;
 using Radzen;
 using BlazorPanzoom;
 using PolyglotCLI;
+using PolyglotCLI.Telemetry;
 using PolyglotCLI.Update;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
@@ -36,6 +37,13 @@ namespace PolyglotCLI.web
             // Idioma de la interfaz (config o, si está vacío, el de Windows).
             Loc.ApplyLanguage(config.UiLanguage);
             builder.Services.AddSingleton(Loc.Instance);
+
+            // Telemetría anónima opcional (apagada salvo que el usuario la
+            // active). Errores no controlados → log local y, si corresponde,
+            // informe saneado; ver PolyglotCLI.Telemetry.AppTelemetry.
+            RegisterGlobalExceptionHandlers();
+            AppTelemetry.Initialize(config, new TelemetryAppInfo("web", AppVersionInfo.Current, Loc.CurrentLanguage));
+            builder.Logging.AddProvider(new TelemetryLoggerProvider());
 
             // Forzar la URL a localhost:5000
             builder.WebHost.UseUrls(LocalBaseUrl);
@@ -241,6 +249,31 @@ namespace PolyglotCLI.web
             Console.ResetColor();
 
             app.Run();
+        }
+
+        /// <summary>
+        /// Registra en el log (y, si el usuario lo permitió, en la telemetría)
+        /// las excepciones que nadie capturó. Mismo criterio que la app de
+        /// escritorio (Platforms/Windows/App.xaml.cs).
+        /// </summary>
+        private static void RegisterGlobalExceptionHandlers()
+        {
+            AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+            {
+                AppLogger.Fatal(
+                    $"Excepción no controlada (AppDomain, IsTerminating={e.IsTerminating}).",
+                    e.ExceptionObject as Exception);
+                if (e.IsTerminating)
+                {
+                    AppLogger.Shutdown();
+                }
+            };
+
+            TaskScheduler.UnobservedTaskException += (_, e) =>
+            {
+                AppLogger.Error("Excepción no observada en una Task.", e.Exception);
+                e.SetObserved();
+            };
         }
 
         /// <summary>

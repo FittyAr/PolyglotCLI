@@ -1,0 +1,51 @@
+@using PolyglotCLI.Telemetry
+@inject PolyglotCLI.AppConfig AppConfig
+
+@*
+    Pregunta de primer uso por la telemetría anónima. Solo aparece si este
+    build puede enviarla (trae clave de ingesta) y nunca se preguntó. Hasta
+    que el usuario acepte, la telemetría está apagada: cerrar o ignorar el
+    aviso no envía nada. La respuesta se puede cambiar en Configuración →
+    Avanzado.
+*@
+
+@if (Visible)
+{
+    <RadzenAlert AlertStyle="AlertStyle.Info" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false"
+                 Icon="insights" class="rz-mb-4">
+        <RadzenStack Gap="0.5rem">
+            <strong>@L["Telemetry.BannerTitle"]</strong>
+            <span>@L["Telemetry.BannerText"]</span>
+            @if (showDetails)
+            {
+                <TelemetryDetails />
+            }
+            <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" Wrap="FlexWrap.Wrap">
+                <RadzenButton Text="@L["Telemetry.Accept"]" Icon="check" ButtonStyle="ButtonStyle.Primary"
+                              Size="ButtonSize.Small" Click="@Accept" />
+                <RadzenButton Text="@L["Telemetry.Decline"]" ButtonStyle="ButtonStyle.Light"
+                              Size="ButtonSize.Small" Click="@Decline" />
+                <RadzenButton Text="@(showDetails ? L["Telemetry.HideDetails"] : L["Telemetry.WhatIsSent"])"
+                              Variant="Variant.Text" ButtonStyle="ButtonStyle.Info"
+                              Size="ButtonSize.Small" Click="@(() => showDetails = !showDetails)" />
+            </RadzenStack>
+        </RadzenStack>
+    </RadzenAlert>
+}
+
+@code {
+    private bool showDetails;
+
+    private bool Visible => AppTelemetry.IsAvailable && !AppConfig.TelemetryConsentAsked;
+
+    private void Accept() => Answer(true);
+
+    private void Decline() => Answer(false);
+
+    private void Answer(bool enabled)
+    {
+        AppConfig.TelemetryEnabled = enabled;
+        AppConfig.TelemetryConsentAsked = true;
+        AppConfig.Save();
+    }
+}

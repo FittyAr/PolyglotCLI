@@ -202,6 +202,13 @@ namespace PolyglotCLI
         {
             Log.Write(level, ex, message);
             _jobLogger.Value?.Write(level, ex, message);
+
+            // Telemetría opcional: solo la excepción saneada (tipo y pila),
+            // nunca el mensaje, que suele incluir rutas y nombres de archivo.
+            if (ex != null && level >= LogEventLevel.Error)
+            {
+                PolyglotCLI.Telemetry.AppTelemetry.TrackException(ex, level == LogEventLevel.Fatal ? "unhandled" : "handled", fatal: level == LogEventLevel.Fatal);
+            }
         }
 
         public static IDisposable BeginProcess(string processName)

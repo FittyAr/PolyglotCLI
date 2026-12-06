@@ -68,7 +68,28 @@
     </RadzenRow>
 </RadzenFieldset>
 
+<RadzenFieldset Text="@L["Config.TelemetrySettings"]" class="rz-mt-4">
+    @if (PolyglotCLI.Telemetry.AppTelemetry.IsAvailable)
+    {
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" class="rz-mb-2">
+            <RadzenSwitch @bind-Value="AppConfig.TelemetryEnabled" Name="telemetryEnabled" Change="@OnTelemetryChanged" />
+            <RadzenLabel Text="@L["Config.TelemetryEnabled"]" Component="telemetryEnabled" />
+        </RadzenStack>
+        <TelemetryDetails />
+    }
+    else
+    {
+        <span style="font-size: 0.85rem; opacity: 0.8;">@L["Config.TelemetryUnavailable"]</span>
+    }
+</RadzenFieldset>
+
 @code {
+    /// <summary>
+    /// Cambiar el interruptor cuenta como respuesta a la pregunta de primer
+    /// uso: el aviso no vuelve a aparecer.
+    /// </summary>
+    private void OnTelemetryChanged(bool _) => AppConfig.TelemetryConsentAsked = true;
+
     [Parameter]
     public AppConfig AppConfig { get; set; } = default!;
 
